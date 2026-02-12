@@ -34,9 +34,6 @@ def create_app():
             db_status = "disconnected"
         return {"status": "ok", "db": db_status}, 200
 
-    # We'll add blueprints/routes later
-        # ... after health route
-
     @app.route("/test-price/<symbol>")
     def test_price(symbol):
         from app.utils.binance_client import BinanceService

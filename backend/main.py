@@ -1,3 +1,4 @@
+# backend/main.py (add at top)
 import logging
 
 logging.basicConfig(
@@ -5,9 +6,14 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 
-# backend/main.py
+# ... rest unchanged
 from app import create_app
 
+app = create_app()
+
 if __name__ == "__main__":
-    app = create_app()
+    # Test Binance connection on startup
+    from app.utils.binance_client import BinanceService
+    BinanceService.get_test_connection()
+
     app.run(host="0.0.0.0", port=5001, debug=app.config["DEBUG"])
